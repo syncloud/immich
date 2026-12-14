@@ -5,7 +5,7 @@ cd "$DIR"
 
 SPEC=${1:?usage: run.sh <spec>}
 
-export PLAYWRIGHT_FULL_DOMAIN=bookworm.com
+export PLAYWRIGHT_FULL_DOMAIN=trixie.com
 export PLAYWRIGHT_APP_DOMAIN=immich.${PLAYWRIGHT_FULL_DOMAIN}
 export PLAYWRIGHT_DEVICE_HOST=${PLAYWRIGHT_APP_DOMAIN}
 export PLAYWRIGHT_DEVICE_USER=user
