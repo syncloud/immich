@@ -9,7 +9,7 @@
  import sirv from 'sirv';
  import { IMMICH_SERVER_START, excludePaths, serverVersion } from "./constants.js";
  import { WebSocketAdapter } from "./middleware/websocket.adapter.js";
-@@ -52,7 +52,13 @@
+@@ -51,7 +51,13 @@
      }
      app.use(app.get(ssr).ssr(excludePaths));
      app.use(compression());
@@ -30,9 +30,9 @@
  import { NestFactory } from '@nestjs/core';
 +import { rmSync } from 'node:fs';
  import { isMainThread } from 'node:worker_threads';
+ import 'zod/compile';
  import { MicroservicesModule } from "../app.module.js";
- import { serverVersion } from "../constants.js";
-@@ -21,7 +22,13 @@
+@@ -22,7 +23,13 @@
      logger.setContext('Bootstrap');
      app.useLogger(logger);
      app.useWebSocketAdapter(new WebSocketAdapter(app));
