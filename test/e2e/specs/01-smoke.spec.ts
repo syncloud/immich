@@ -44,18 +44,9 @@ test('immich smoke', async ({ page }) => {
 
   const versionCheck = page.getByRole('switch', { name: 'Enable version check' })
 
-  await test.step('the admin flips a setting the installer forces', async () => {
+  await test.step('a setting the installer forces is locked', async () => {
     await openSettingsSection(page, 'Version Check')
-    await expect(versionCheck).toBeEnabled()
-    await expect(versionCheck).not.toBeChecked()
-    await versionCheck.click()
-    await saveSettings(versionCheck)
-  })
-
-  await test.step('the forced setting comes back', async () => {
-    await openPhotos(page)
-    await openSettings(page, deviceUser)
-    await openSettingsSection(page, 'Version Check')
+    await expect(versionCheck).toBeDisabled()
     await expect(versionCheck).not.toBeChecked()
     await shoot(page, 'settings')
   })

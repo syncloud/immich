@@ -1,6 +1,7 @@
 --- a/usr/src/app/server/dist/dtos/auth.dto.js
 +++ b/usr/src/app/server/dist/dtos/auth.dto.js
-@@ -48,14 +48,12 @@
+@@ -48,13 +48,11 @@
+     immich_quota_bytes: quotaSizeInBytesSchema,
      immich_role: z
          .union([z.string(), z.array(z.string())])
 -        .optional()
@@ -16,5 +17,3 @@
              return 'admin';
          }
          return 'user';
-     })
-         .catch(undefined),

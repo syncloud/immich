@@ -1,5 +1,5 @@
 local name = 'immich';
-local version = 'v3.4.2';
+local version = 'v4.0.1';
 local postgresql = '14-vectorchord0.4.3-pgvectors0.2.0';
 local valkey = '9.1.4';
 
